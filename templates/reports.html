@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Reports · VULNSHIELD{% endblock %}
+{% block content %}
+<section>
+  <p class="eyebrow">Reports</p>
+  <h1>Scan Reports</h1>
+  <p class="lead">Download a PDF report or a CSV export for any finished scan. Files are generated from the SQLite database when you click.</p>
+  <div class="panel">
+    <p id="reports-empty" class="muted" hidden>No scans yet. <a href="/scan">Start a scan</a> to create a report.</p>
+    <div class="table-wrap">
+      <table class="findings-table" id="reports-table" hidden>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Target</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Created</th>
+            <th>Export</th>
+          </tr>
+        </thead>
+        <tbody id="reports-body"></tbody>
+      </table>
+    </div>
+    <p id="reports-error" class="field-error" hidden></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · VULNSHIELD{% endblock %}
+{% block content %}
+<section class="dash">
+  <p class="eyebrow">Overview</p>
+  <h1>Security Dashboard</h1>
+  <p class="lead">Statistics are read live from the SQLite database. No values are hardcoded.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">Total scans</span><strong id="kpi-total">0</strong></div>
+    <div class="kpi"><span class="kpi-label">Completed</span><strong id="kpi-completed">0</strong></div>
+    <div class="kpi"><span class="kpi-label">Average score</span><strong id="kpi-score">-</strong></div>
+    <div class="kpi"><span class="kpi-label">Total findings</span><strong id="kpi-findings">0</strong></div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="panel">
+      <h2>Findings by severity</h2>
+      <p id="chart-empty" class="muted" hidden>No findings yet. Run a scan to see the distribution.</p>
+      <div class="chart-box"><canvas id="severity-chart"></canvas></div>
+    </div>
+
+    <div class="panel">
+      <h2>Severity counts</h2>
+      <ul class="sev-list">
+        <li><span class="sev sev-critical">Critical</span><strong id="count-critical">0</strong></li>
+        <li><span class="sev sev-high">High</span><strong id="count-high">0</strong></li>
+        <li><span class="sev sev-medium">Medium</span><strong id="count-medium">0</strong></li>
+        <li><span class="sev sev-low">Low</span><strong id="count-low">0</strong></li>
+        <li><span class="sev sev-informational">Informational</span><strong id="count-informational">0</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent scans</h2>
+    <p id="recent-empty" class="muted" hidden>No scans yet. <a href="/scan">Start your first scan</a>.</p>
+    <div class="table-wrap">
+      <table class="findings-table" id="recent-table" hidden>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Target</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody id="recent-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

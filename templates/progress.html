@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Scan #{{ scan_id }} · VULNSHIELD{% endblock %}
+{% block content %}
+<section class="scan-page" id="progress-root" data-scan-id="{{ scan_id }}">
+  <p class="eyebrow">Scan #{{ scan_id }}</p>
+  <h1 id="scan-target">Loading scan...</h1>
+
+  <div class="panel">
+    <div class="status-row">
+      <span id="status-badge" class="badge badge-pending">Pending</span>
+      <span id="current-module" class="muted">Waiting for the scanner to start</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+    </div>
+    <p id="progress-text" class="muted">0%</p>
+    <p id="progress-error" class="field-error" hidden></p>
+
+    <div class="actions">
+      <button id="cancel-btn" class="btn" type="button" disabled>Cancel scan</button>
+      <a class="btn" href="/scan">New scan</a>
+    </div>
+  </div>
+
+  <div id="summary" class="panel" hidden>
+    <h2>Summary</h2>
+    <p>Security score: <strong id="score">-</strong> / 100</p>
+    <p id="score-label" class="muted"></p>
+    <p class="muted">This score is indicative for this project. It is not an official OWASP rating.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Findings</h2>
+    <p id="findings-empty" class="muted">No findings yet.</p>
+    <div class="table-wrap">
+      <table class="findings-table" id="findings-table" hidden>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Finding</th>
+            <th>Endpoint</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody id="findings-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Scan · VULNSHIELD{% endblock %}
+{% block content %}
+<section class="scan-page">
+  <h1>New Security Scan</h1>
+  <p class="lead">Enter a website you own or are explicitly authorized to test.</p>
+
+  <div class="warning">
+    Scanning without permission may be illegal. Only scan systems you own or have written authorization to test.
+  </div>
+
+  <form id="scan-form" class="panel" novalidate>
+    <label for="target-url">Target URL</label>
+    <input id="target-url" name="target_url" type="url" placeholder="https://example.com/" required>
+    <p id="url-error" class="field-error" hidden></p>
+
+    <div class="module-header">
+      <span>Scan modules</span>
+      <label class="select-all"><input type="checkbox" id="select-all" checked> Select all</label>
+    </div>
+    <div id="module-list" class="module-list"></div>
+
+    <button id="start-btn" class="btn btn-primary" type="submit">Scan Now</button>
+  </form>
+
+  <div id="scan-result" class="panel result" hidden></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+{% endblock %}

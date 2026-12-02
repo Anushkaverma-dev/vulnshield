@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Web Application Vulnerability Scanner</p>
+  <h1>Identify. Analyze. <span class="accent">Secure.</span></h1>
+  <p class="lead">
+    VULNSHIELD scans authorized web applications for SQL injection, reflected XSS,
+    CSRF weaknesses, exposed files, missing security headers, and common misconfigurations.
+    Every finding includes evidence, severity, and a recommended fix.
+  </p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/scan">Start Scanning</a>
+    <a class="btn" href="/dashboard">View Dashboard</a>
+  </div>
+  <p class="notice">Only scan websites you own or are explicitly authorized to test.</p>
+</section>
+
+<section class="grid">
+  <article class="card">
+    <h3>SQL Injection</h3>
+    <p>Error-based detection in URL parameters and GET forms.</p>
+  </article>
+  <article class="card">
+    <h3>Cross-Site Scripting</h3>
+    <p>Checks whether input is reflected without output encoding.</p>
+  </article>
+  <article class="card">
+    <h3>CSRF</h3>
+    <p>Finds state-changing POST forms without anti-CSRF tokens.</p>
+  </article>
+  <article class="card">
+    <h3>Exposed Files</h3>
+    <p>Looks for sensitive paths such as .env and .git metadata.</p>
+  </article>
+  <article class="card">
+    <h3>Security Headers</h3>
+    <p>Flags missing or weak CSP, HSTS, and framing headers.</p>
+  </article>
+  <article class="card">
+    <h3>Misconfigurations</h3>
+    <p>Insecure cookies, HTTP usage, version disclosure, and verbose errors.</p>
+  </article>
+</section>
+
+<section class="steps">
+  <h2>How It Works</h2>
+  <ol>
+    <li>Enter an authorized target URL and choose the modules to run.</li>
+    <li>The scanner runs each module in the background and streams live progress.</li>
+    <li>Findings are saved to SQLite and scored from 0 to 100.</li>
+    <li>Review the results and download a PDF or CSV report.</li>
+  </ol>
+</section>
+
+<section class="stack">
+  <h2>Technology Stack</h2>
+  <p>Python 3 &middot; Flask &middot; SQLite &middot; Requests &middot; BeautifulSoup4 &middot; Chart.js &middot; ReportLab</p>
+</section>
+{% endblock %}
